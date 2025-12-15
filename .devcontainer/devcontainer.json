@@ -1,0 +1,10 @@
+{
+    "name": "JavaScript Dev Container",
+    "workspaceFolder": "/workspace",
+    "forwardPorts": [
+        3000,
+        5432
+    ],
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "dev"
+}

@@ -1,0 +1,28 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - 3000:3000
+    working_dir: /workspace
+    depends_on:
+      - db
+    volumes:
+      - .:/workspace
+    command: npm run dev
+
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: solaceassignment
+    volumes:
+      - psql:/var/lib/postgresql
+    ports:
+      - 5432:5432
+volumes:
+  psql:
