@@ -11,7 +11,7 @@ services:
       - db
     volumes:
       - .:/workspace
-    command: npm run dev
+    command: sleep infinity
 
   db:
     image: postgres
