@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import db from "../../../db";
 import { advocates } from "../../../db/schema";
-import { count, ilike, or, sql } from "drizzle-orm";
+import { asc, ilike, or, sql } from "drizzle-orm";
 
 export async function GET(request: NextRequest,) {
   try {
@@ -38,6 +38,7 @@ export async function GET(request: NextRequest,) {
       .from(advocates)
       .where(whereClause)
       .limit(limit).offset((page - 1) * limit)
+      .orderBy(asc(advocates.lastName))
       .catch((error) => {
         throw new Error("Failed to fetch advocates code: [AG001]");
       });
