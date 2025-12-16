@@ -35,7 +35,7 @@ const randomSpecialty = () => {
   return [random1, random2];
 };
 
-const advocateData = [
+const advocateData: Omit<Sol_Advocate, "id" | "createdAt">[] = [
   {
     firstName: "John",
     lastName: "Doe",
