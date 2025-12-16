@@ -53,6 +53,7 @@ export default function Home() {
 
   const onClickReset = () => {
     setSearchTerm("");
+    setPage(1);
   };
 
   const onClickPrevious = () => {
@@ -134,7 +135,7 @@ export default function Home() {
                   {props.item.specialties.map((s) => (
                     <div
                       key={s}
-                      className="text-sm text-gray-600 pb-1 whitespace-nowrap"
+                      className="text-sm pb-1 whitespace-nowrap"
                     >
                       - {s}
                     </div>

@@ -86,7 +86,7 @@ export const Table = <D,>(props: TableProps<D>) => {
         />
       );
     });
-    return <tr key={item[props.dataKey] as Key}>{columns}</tr>;
+    return <tr key={item[props.dataKey] as Key} className="border-t-[1px] border-b-gray-100 hover:bg-gray-100">{columns}</tr>;
   });
   if (props.errorMessage) {
     return <div className="text-red-500">{props.errorMessage}</div>;
